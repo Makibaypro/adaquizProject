@@ -1,8 +1,9 @@
 [
   {
     "id": 1,
-    "question": "Quel pays a une frontière avec lui-même ?",
-    "reponses": ["L'Afrique du Sud", "Le Vatican", "Le Lesotho", "Saint-Marin"],
+    "film": "Bad boys",
+    "question": "Comment s’appelle le duo de policiers des films Bad Boys ?",
+    "reponses": ["Mike et Marcus", "Will et Martin", "Bonny et Clyde", "Denzel et James"],
     "bonne_reponse": 2
   },
   {
