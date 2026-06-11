@@ -14,7 +14,7 @@
   {
     "id": 3,
     "question": "Quel est le seul mammifère qui ne peut pas sauter ?",
-    "reponses": ["Le rhinocéros", "L'hippopotame", "L'éléphant", "Le morse"],
+    "reponses": ["Le rhinocéros", "L'hippopotame", "L'éant", "Le morse"],
     "bonne_reponse": 2
   },
   {
