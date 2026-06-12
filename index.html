@@ -14,26 +14,53 @@
        ÉCRAN 1 — ACCUEIL
        Affiché au départ. Caché quand on clique sur "Commencer".
   ════════════════════════════════════════ -->
-  <section id="ecran-accueil" class="ecran">
-     <p>J'ai ajouté cet ligne</p>
-  </section>
+     <header>
+               <!-- Le Header restera visible en haut tout du long
+                    On cachera le bouton Accueil sur l'ecran d'acceuil
+                    et on l'affichera sur les autres -->
+          <nav>
+               <!-- Ce bouton renvoi a l'accueil -->
+               <p>Adaquizz</p>
+               <h1>Cinema 90's</h1>
+               <button type="button" >Accueil</button>
+          </nav>
+     </header>
+     <main>
+          <section id="ecran-accueil" class="ecran">
+               <article>
+                    <h2>Quizz</h2> 
+                         <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
+                    <button>C'est parti !</button>
+               </article>
+          </section>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 2 — QUESTION
-       Caché au départ. Affiché pendant le quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-question" class="ecran cache">
+          <!-- ═══════════════════════════════════════
+               ÉCRAN 2 — QUESTION
+               Caché au départ. Affiché pendant le quiz.
+          ════════════════════════════════════════ -->
+          <section id="ecran-question" class="ecran cache">
+                    <h2>Question 1 / Bad Boys</h2>
+                    <article>
+                         <h3>Comment s’appelle le duo de policiers des films Bad Boys ?</h3>
+                         <ol type="A" >
+                              <li>Mike et Marcus</li>
+                              <li>Will et Martin</li>
+                              <li>Bonny et Clyde</li>
+                              <li>Denzel et James</li>
+                         </ol>
+               </article>
 
-  </section>
+          </section>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 3 — RÉSULTATS
-       Caché au départ. Affiché à la fin du quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-resultats" class="ecran cache">
+          <!-- ═══════════════════════════════════════
+               ÉCRAN 3 — RÉSULTATS
+               Caché au départ. Affiché à la fin du quiz.
+          ════════════════════════════════════════ -->
+          <section id="ecran-resultats" class="ecran cache">
+               <
 
-  </section>
-
+          </section>
+     </main>
   <script src="script.js" defer></script>
 </body>
 
