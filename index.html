@@ -14,26 +14,78 @@
        ÉCRAN 1 — ACCUEIL
        Affiché au départ. Caché quand on clique sur "Commencer".
   ════════════════════════════════════════ -->
-  <section id="ecran-accueil" class="ecran">
+     <header>
+               <!-- Le Header restera visible en haut tout du long
+                    On cachera le bouton Accueil sur l'ecran d'acceuil
+                    et on l'affichera sur les autres -->
+               <span>Adaquizz</span>
+               <h1>Cinema 90's</h1>
+                    <!-- Ce bouton renvoi a l'accueil -->
+                    <button type="button" >Accueil</button>
+     </header>
+     <main>
+          <section id="ecran-accueil" class="ecran">
+                    <h2>Quizz</h2> 
+                         <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
+                    <button>C'est parti !</button>
+          </section>
 
-  </section>
+          <!-- ═══════════════════════════════════════
+               ÉCRAN 2 — QUESTION
+               Caché au départ. Affiché pendant le quiz.
+          ════════════════════════════════════════ -->
+          <section id="ecran-question" class="ecran ">
+                    <h2>Question / Bad Boys</h2>
+                    <section>
+                         <h3>Comment s’appelle le duo de policiers des films Bad Boys ?</h3>
+                         <!-- Ici les reponses aux questions -->
+                         <div>
+                              <button>Mike et Marcus</button>
+                              <button>Will et Martin</button>
+                              <button>Bonny et Clyde</button>
+                              <button>Denzel et James</button>
+                         </div>
+                         <div>
+                              <!-- Barre de progression -->
+                              <progress id="progress-bar" value="1" max="10" aria-label="Question 1/10">Question 1/10</progress>
+                         </div>
+                    </section>
+          </section>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 2 — QUESTION
-       Caché au départ. Affiché pendant le quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-question" class="ecran cache">
+          <!-- ═══════════════════════════════════════
+               ÉCRAN 3 — RÉSULTATS
+               Caché au départ. Affiché à la fin du quiz.
+          ════════════════════════════════════════ -->
+          <section id="ecran-resultats" class="ecran ">
+               <h2>Score :</h2>
 
-  </section>
+               <!-- Ici on affiche en cas de DÉFAITE score < 5 -->
+                    <div>
+                         <h3>DÉFAITE</h3>
+                         <p>Ton score est de : </p>
+                         <p><strong>4</strong></p>
+                         <p>Quelqu'un à besoin de revoir certain classique..</p>
+                    </div>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 3 — RÉSULTATS
-       Caché au départ. Affiché à la fin du quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-resultats" class="ecran cache">
+               <!-- Ici on affiche en cas de PASSABEL score > 4 et < 8 -->
+                    <div>
+                         <h3>PASSABLE</h3>
+                         <p>Ton score est de : </p>
+                         <p><strong>6</strong></p>
+                         <p>Aller t'as le droit à un bonbon. Bravo!</p>
+                    </div>
 
-  </section>
+               <!-- Ici on affiche en cas de VICTOIRE score > 7 -->
+                    <div>
+                         <h3>VICTOIRE</h3>
+                         <p>Ton score est de : </p>
+                         <p><strong>8</strong></p>
+                         <p>Bien joué ! Que veux tu on à pas tous ton temps !</p>
+                    </div>
 
+                    <button type="button">Rejouez</button>
+          </section>
+     </main>
   <script src="script.js" defer></script>
 </body>
 
