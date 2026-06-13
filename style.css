@@ -6,3 +6,248 @@
 .cache {
   display: none;
 }
+/* ════════════════════════════════════════════
+   ADAQUIZ — style.css
+════════════════════════════════════════════ */
+
+/* PALETTE */
+:root {
+  --mint:   #B1E4E3;
+  --green:  #48D597;
+  --pink:   #EF95CF;
+  --blue:   #007CB7;
+  --yellow: #FBDB65;
+
+  --white:  #ffffff;
+  --dark:   #23404d;
+  --shadow: 0 15px 40px rgba(0, 0, 0, .12);
+  --radius: 25px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left,  rgba(177,228,227,.8), transparent 50%),
+    radial-gradient(circle at bottom right, rgba(251,219,101,.5), transparent 45%),
+    linear-gradient(140deg, #eefdfd, #ffffff);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--dark);
+}
+
+/* UTILIDAD: ocultar pantalla */
+.cache {
+  display: none !important;
+}
+
+/* ICONOS DECORATIVOS */
+.images {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor {
+  position: absolute;
+  width:  clamp(60px, 8vw, 120px);
+  height: clamp(60px, 8vw, 120px);
+  opacity: .9;
+  animation: float 5s ease-in-out infinite;
+}
+
+.block   { top: 120px;    left: 20px;   }
+.popcorn { top: 200px;    right: 40px;  }
+.ticket  { bottom: 120px; left: 60px;   }
+.tv      { top: 80px;     right: 200px; }
+.vhs     { bottom: 200px; right: 100px; }
+.walkman { bottom: 80px;  left: 200px;  }
+
+/* HEADER */
+header {
+  width: 90%;
+  margin: auto;
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+header span {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+header h1 {
+  color: var(--dark);
+}
+
+header button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .3s;
+}
+
+header button:hover {
+  transform: translateY(-3px);
+}
+
+/* MAIN */
+main {
+  width: 90%;
+  margin: 0 auto 40px;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* CARD BASE */
+.ecran {
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, .75);
+  backdrop-filter: blur(10px);
+  border-radius: 35px;
+  box-shadow: var(--shadow);
+  padding: 50px;
+  position: relative;
+}
+
+/* ÉCRAN QUESTION — grid 2 colonnes */
+#ecran-question:not(.cache) {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 50px;
+  align-items: start;
+}
+
+.col-question {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.col-camera {
+  min-height: 300px;
+}
+
+/* Image caméra décorative */
+#ecran-question::after {
+  content: "";
+  width: 300px;
+  height: 300px;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white url("camera.png") center / contain no-repeat;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+/* ÉCRAN RÉSULTATS */
+#ecran-resultats:not(.cache) {
+  display: block;
+  text-align: center;
+}
+
+/* TYPOGRAPHIE */
+.ecran h2 {
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.ecran h3 {
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+/* BOUTONS RÉPONSE */
+.ecran button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 18px;
+  border: none;
+  border-radius: 18px;
+  background: white;
+  color: var(--dark);
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background .3s, color .3s, transform .3s;
+}
+
+.ecran button:hover {
+  background: var(--green);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* BARRE DE PROGRESSION */
+progress {
+  width: 100%;
+  margin-top: 30px;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+}
+
+progress::-webkit-progress-bar   { background: #ddd;        border-radius: 10px; }
+progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
+progress::-moz-progress-bar      { background: var(--green); border-radius: 10px; }
+
+/* ANIMATION FLOTTANTE */
+@keyframes float {
+  0%, 100% { transform: translateY(0);     }
+  50%       { transform: translateY(-15px); }
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 992px) {
+  #ecran-question:not(.cache) {
+    grid-template-columns: 1fr;
+  }
+  #ecran-question::after {
+    display: none;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+  header h1 {
+    width: 100%;
+  }
+  .ecran {
+    padding: 25px;
+  }
+  .decor {
+    width:  50px;
+    height: 50px;
+    opacity: .6;
+  }
+}
