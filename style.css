@@ -2,29 +2,19 @@
    ADAQUIZ — style.css
 ════════════════════════════════════════════ */
 
-/* ICI ON ORGANISE LE STYLE */
-.cache {
-  display: none;
-}
-/* ════════════════════════════════════════════
-   ADAQUIZ — style.css
-════════════════════════════════════════════ */
-
-/* PALETTE */
 :root {
   --mint:   #B1E4E3;
   --green:  #48D597;
   --pink:   #EF95CF;
   --blue:   #007CB7;
   --yellow: #FBDB65;
-
   --white:  #ffffff;
   --dark:   #23404d;
   --shadow: 0 15px 40px rgba(0, 0, 0, .12);
   --radius: 25px;
 }
 
-*, *::before, *::after {
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -39,11 +29,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   color: var(--dark);
-}
-
-/* UTILIDAD: ocultar pantalla */
-.cache {
-  display: none !important;
 }
 
 /* ICONOS DECORATIVOS */
@@ -62,12 +47,12 @@ body {
   animation: float 5s ease-in-out infinite;
 }
 
-.block   { top: 120px;    left: 20px;   }
-.popcorn { top: 200px;    right: 40px;  }
-.ticket  { bottom: 120px; left: 60px;   }
-.tv      { top: 80px;     right: 200px; }
-.vhs     { bottom: 200px; right: 100px; }
-.walkman { bottom: 80px;  left: 200px;  }
+.block   { top: 15%;    left: 5%;  right: auto; }
+.ticket  { top: 45%;   left: 8%;  right: auto; }
+.walkman { bottom: 15%; left: 5%;  right: auto; }
+.popcorn { top: 10%;    right: 5%; left: auto;  }
+.tv      { top: 40%;   right: 7%; left: auto;  }
+.vhs     { bottom: 15%; right: 5%; left: auto;  }
 
 /* HEADER */
 header {
@@ -132,42 +117,36 @@ main {
   position: relative;
 }
 
-/* ÉCRAN QUESTION — grid 2 colonnes */
-#ecran-question:not(.cache) {
+/* ÉCRAN QUESTION */
+#ecran-question {
   display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 50px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  padding: 25px;
+  max-width: 800px;
 }
 
-.col-question {
+.questions {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  padding: 0 20px;
 }
 
-.col-camera {
-  min-height: 300px;
-}
-
-/* Image caméra décorative */
-#ecran-question::after {
-  content: "";
-  width: 300px;
-  height: 300px;
+.imagen-camera {
   position: absolute;
-  right: 30px;
+  right: -100px;
   top: 50%;
   transform: translateY(-50%);
-  background: white url("camera.png") center / contain no-repeat;
-  border-radius: 30px;
-  box-shadow: var(--shadow);
-  pointer-events: none;
+}
+
+.imagen-camera img {
+  width: 200px;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
+  animation: float 5s ease-in-out infinite;
 }
 
 /* ÉCRAN RÉSULTATS */
-#ecran-resultats:not(.cache) {
-  display: block;
+#ecran-resultats {
   text-align: center;
 }
 
@@ -182,7 +161,7 @@ main {
   line-height: 1.4;
 }
 
-/* BOUTONS RÉPONSE */
+/* BOUTONS */
 .ecran button {
   width: 100%;
   margin: 10px 0;
@@ -203,7 +182,7 @@ main {
   transform: translateY(-3px);
 }
 
-/* BARRE DE PROGRESSION */
+/* PROGRESS */
 progress {
   width: 100%;
   margin-top: 30px;
@@ -217,23 +196,23 @@ progress::-webkit-progress-bar   { background: #ddd;        border-radius: 10px;
 progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
 progress::-moz-progress-bar      { background: var(--green); border-radius: 10px; }
 
-/* ANIMATION FLOTTANTE */
+/* ANIMATION */
 @keyframes float {
   0%, 100% { transform: translateY(0);     }
   50%       { transform: translateY(-15px); }
 }
 
-/* RESPONSIVE TABLET */
+/* TABLET */
 @media (max-width: 992px) {
-  #ecran-question:not(.cache) {
+  #ecran-question {
     grid-template-columns: 1fr;
   }
-  #ecran-question::after {
+  .imagen-camera {
     display: none;
   }
 }
 
-/* RESPONSIVE MOBILE */
+/* MOBILE */
 @media (max-width: 768px) {
   header {
     justify-content: center;

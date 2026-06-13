@@ -10,7 +10,6 @@
 
 <body>
 
-  <!-- ── DÉCOR ─────────────────────────────── -->
   <div class="images" aria-hidden="true">
     <img src="images/block.png"   alt="" class="decor block">
     <img src="images/popcorn.png" alt="" class="decor popcorn">
@@ -20,26 +19,24 @@
     <img src="images/walkman.png" alt="" class="decor walkman">
   </div>
 
-  <!-- ── HEADER ────────────────────────────── -->
   <header>
     <span>Adaquiz</span>
     <h1>Cinéma 90's</h1>
-    <button type="button" id="btn-accueil" class="cache">Accueil</button>
+    <button type="button" id="btn-accueil">Accueil</button>
   </header>
 
   <main>
 
-    <!-- ÉCRAN 1 — ACCUEIL -->
+    <!-- ÉCRAN 1 — ACCUEIL
     <div id="ecran-accueil" class="ecran">
       <h2>Quizz</h2>
       <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
       <button type="button" id="btn-commencer">C'est parti !</button>
-    </div>
+    </div> -->
 
     <!-- ÉCRAN 2 — QUESTION -->
-    <div id="ecran-question" class="ecran cache">
-
-      <div class="col-question">
+    <div id="ecran-question" class="ecran">
+      <div class="questions">
         <h2>Question / Bad Boys</h2>
         <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
 
@@ -53,38 +50,38 @@
         <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10"></progress>
       </div>
 
-      <div class="col-camera" aria-hidden="true"></div>
-
+      <div class="imagen-camera">
+        <img src="images/camera.png" alt="proyecteur">
+      </div>
     </div>
 
-    <!-- ÉCRAN 3 — RÉSULTATS -->
-    <div id="ecran-resultats" class="ecran cache">
-
+    <!-- ÉCRAN 3 — RÉSULTATS
+    <div id="ecran-resultats" class="ecran">
       <h2>Score :</h2>
 
-      <div id="resultat-defaite" class="cache">
+      <div id="resultat-defaite">
         <h3>DÉFAITE</h3>
         <p>Ton score est de : <strong id="score-defaite">4</strong></p>
         <p>Quelqu'un a besoin de revoir certains classiques…</p>
       </div>
 
-      <div id="resultat-passable" class="cache">
+      <div id="resultat-passable">
         <h3>PASSABLE</h3>
         <p>Ton score est de : <strong id="score-passable">6</strong></p>
         <p>T'as le droit à un bonbon. Bravo !</p>
       </div>
 
-      <div id="resultat-victoire" class="cache">
+      <div id="resultat-victoire">
         <h3>VICTOIRE</h3>
         <p>Ton score est de : <strong id="score-victoire">8</strong></p>
         <p>Bien joué ! Que veux-tu, on n'a pas tous ton temps !</p>
       </div>
 
       <button type="button" id="btn-rejouer">Rejouer</button>
-
-    </div>
+    </div> -->
 
   </main>
+
   <script src="script.js" defer></script>
 </body>
 
