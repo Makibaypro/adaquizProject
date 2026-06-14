@@ -2,6 +2,7 @@
    ADAQUIZ — style.css
 ════════════════════════════════════════════ */
 
+/* ── VARIABLES ──────────────────────────── */
 :root {
   --mint:   #B1E4E3;
   --green:  #48D597;
@@ -14,17 +15,15 @@
   --radius: 25px;
 }
 
+/* ── RÉINITIALISATION ───────────────────── */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ── CORPS ──────────────────────────────── */
 body {
-  /* background:
-    radial-gradient(circle at top left,  rgba(177,228,227,.8), transparent 50%),
-    radial-gradient(circle at bottom right, rgba(251,219,101,.5), transparent 45%),
-    linear-gradient(140deg, #eefdfd, #ffffff); */
   font-family: 'Prompt', sans-serif;
   background: linear-gradient(rgba(4,32,58,0.3), rgba(4, 32, 58, 0.6)), url('images/background-room.png') center / cover no-repeat fixed;
   min-height: 100vh;
@@ -32,7 +31,7 @@ body {
   color: var(--dark);
 }
 
-/* ICONOS DECORATIVOS */
+/* ── ICÔNES DÉCORATIVES ─────────────────── */
 .images {
   position: fixed;
   inset: 0;
@@ -46,14 +45,14 @@ body {
   animation: float 5s ease-in-out infinite;
 }
 
-.block   { top: 10%;    left: 5%;  right: auto; width: 100px;  height: auto; }
-.ticket  { top: 25%;   left: 3%;  right: auto; width: 250px;  height: auto; }
+.block   { top: 10%;    left: 5%;  right: auto; width: 100px; height: auto; }
+.ticket  { top: 25%;   left: 3%;  right: auto; width: 250px; height: auto; }
 .walkman { bottom: 2%; left: 5%;  right: auto; width: 200px; height: auto; }
-.popcorn { top: 2%;    right: 5%; left: auto;  width: 180px;  height: auto; }
+.popcorn { top: 2%;    right: 5%; left: auto;  width: 180px; height: auto; }
 .tv      { top: 40%;   right: 1%; left: auto;  width: 110px; height: auto; }
-.vhs     { bottom: 5%; right: 5%; left: auto;  width: 150px;  height: auto; }
+.vhs     { bottom: 5%; right: 5%; left: auto;  width: 150px; height: auto; }
 
-/* HEADER */
+/* ── EN-TÊTE ────────────────────────────── */
 header {
   width: 90%;
   margin: auto;
@@ -95,7 +94,7 @@ header button:hover {
   transform: translateY(-3px);
 }
 
-/* MAIN */
+/* ── CONTENU PRINCIPAL ──────────────────── */
 main {
   width: 90%;
   margin: 0 auto 40px;
@@ -107,7 +106,7 @@ main {
   z-index: 5;
 }
 
-/* BOX QUESTIONS */
+/* ── CARTE DE BASE (tous les écrans) ────── */
 .ecran {
   width: 100%;
   max-width: 1200px;
@@ -121,40 +120,6 @@ main {
   position: relative;
 }
 
-/* ÉCRAN QUESTION */
-#ecran-question {
-  display: grid;
-  grid-template-columns: 1fr;
-  padding: 25px;
-  max-width: 800px;
-}
-
-.questions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0 20px;
-}
-
-.imagen-camera {
-  position: absolute;
-  right: -100px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.imagen-camera img {
-  width: 200px;
-  filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
-  animation: float 5s ease-in-out infinite;
-}
-
-/* ÉCRAN RÉSULTATS */
-#ecran-resultats {
-  text-align: center;
-}
-
-/* ENTETE FILMS */
 .ecran h2 {
   color: var(--dark);
   margin-bottom: 20px;
@@ -163,7 +128,7 @@ main {
   font-size: 2rem;
   text-align: center;
 }
-/* QUESTIONS */
+
 .ecran h3 {
   margin-bottom: 25px;
   line-height: 1.4;
@@ -172,7 +137,6 @@ main {
   font-size: 1.5rem;
 }
 
-/* BOUTONS */
 .ecran button {
   width: 100%;
   margin: 10px 0;
@@ -193,6 +157,86 @@ main {
   transform: translateY(-3px);
 }
 
+/* ═══════════════════════════════════════════
+   ÉCRAN 1 — ACCUEIL
+═══════════════════════════════════════════ */
+
+#ecran-accueil {
+  max-width: 600px;
+  padding: 5px 30px 10px 30px;
+}
+
+#ecran-accueil h2 {
+  margin-bottom: 0;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--dark), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#ecran-accueil p {
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+#btn-commencer {
+  background: linear-gradient(135deg, var(--mint), var(--green));
+  color: var(--dark);
+  border-radius: 8px;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: auto;
+  padding: 15px 45px;
+  margin: 30px auto 0;
+  display: block;
+}
+
+#btn-commencer:hover {
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════════
+   ÉCRAN 2 — QUESTION
+═══════════════════════════════════════════ */
+
+#ecran-question {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 25px;
+  max-width: 800px;
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+
+/* ── Caméra décorative ──────────────────── */
+.imagen-camera {
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.imagen-camera img {
+  width: 200px;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── Boutons de réponse ─────────────────── */
 #zone-reponses button {
   font-family: 'Urbanist', sans-serif;
   font-weight: 400;
@@ -207,7 +251,8 @@ main {
   transform: translateY(-3px);
 }
 
-/* PROGRESS */
+/* ── Barre de progression ───────────────── */
+
 progress {
   width: 100%;
   margin-top: 30px;
@@ -221,13 +266,35 @@ progress::-webkit-progress-bar   { background: #ddd;        border-radius: 10px;
 progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
 progress::-moz-progress-bar      { background: var(--green); border-radius: 10px; }
 
-/* ANIMATION */
+
+/* ═══════════════════════════════════════════
+   ÉCRAN 3 — RÉSULTATS
+═══════════════════════════════════════════ */
+#ecran-resultats {
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ── ANIMATION FLOTTANTE ────────────────── */
 @keyframes float {
   0%, 100% { transform: translateY(0);     }
   50%       { transform: translateY(-15px); }
 }
 
-/* TABLET */
+/* ── TABLETTE ───────────────────────────── */
 @media (max-width: 992px) {
   #ecran-question {
     grid-template-columns: 1fr;
@@ -237,7 +304,7 @@ progress::-moz-progress-bar      { background: var(--green); border-radius: 10px
   }
 }
 
-/* MOBILE */
+/* ── MOBILE ─────────────────────────────── */
 @media (max-width: 768px) {
   header {
     justify-content: center;
