@@ -40,7 +40,7 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 5;
 }
 
 .decor {
@@ -83,7 +83,7 @@ header h1 {
   font-size: 3rem;
 }
 
-header button {
+#btn-accueil {
   background: var(--blue);
   color: white;
   border: none;
@@ -94,7 +94,7 @@ header button {
   transition: transform .3s;
 }
 
-header button:hover {
+#btn-accueil:hover {
   transform: translateY(-3px);
 }
 
@@ -122,6 +122,8 @@ main {
   box-shadow: var(--shadow);
   padding: 50px;
   position: relative;
+  /* clip-path: polygon(43% 13%, 100% 0, 100% 50%, 100% 100%, 0 100%, 0% 50%);
+  overflow: visible; */
 }
 
 .ecran h2 {
@@ -212,8 +214,6 @@ main {
 ═══════════════════════════════════════════ */
 
 #ecran-question {
-  display: grid;
-  grid-template-columns: 1fr;
   padding: 25px;
   max-width: 800px;
 }
@@ -229,7 +229,7 @@ main {
 /* ── Caméra décorative ──────────────────── */
 .imagen-camera {
   position: absolute;
-  right: -100px;
+  right: 0px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -237,7 +237,7 @@ main {
 .imagen-camera img {
   width: 200px;
   filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
-  animation: float 5s ease-in-out infinite;
+  /* animation: float 5s ease-in-out infinite; */
 }
 
 /* ── Boutons de réponse ─────────────────── */
@@ -325,10 +325,11 @@ progress::-moz-progress-bar      { background: var(--green); border-radius: 10px
   border-radius: 8px;
   font-family: 'Urbanist', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
   width: auto;
-  padding: 15px 40px;
-  margin: 20px auto 0;
+  padding: 10px 30px 12px 30px;
+  margin: 30px auto 20px;
   display: block;
 }
 
