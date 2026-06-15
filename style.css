@@ -40,7 +40,7 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 5;
 }
 
 .decor {
@@ -83,7 +83,7 @@ header h1 {
   font-size: 3rem;
 }
 
-header button {
+#btn-accueil {
   background: var(--blue);
   color: white;
   border: none;
@@ -94,7 +94,7 @@ header button {
   transition: transform .3s;
 }
 
-header button:hover {
+#btn-accueil:hover {
   transform: translateY(-3px);
 }
 
@@ -214,8 +214,6 @@ main {
 ═══════════════════════════════════════════ */
 
 #ecran-question {
-  display: grid;
-  grid-template-columns: 1fr;
   padding: 25px;
   max-width: 800px;
 }
@@ -327,10 +325,11 @@ progress::-moz-progress-bar      { background: var(--green); border-radius: 10px
   border-radius: 8px;
   font-family: 'Urbanist', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
   width: auto;
-  padding: 15px 40px;
-  margin: 20px auto 0;
+  padding: 10px 30px 12px 30px;
+  margin: 30px auto 20px;
   display: block;
 }
 
