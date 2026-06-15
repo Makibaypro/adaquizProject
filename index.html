@@ -34,7 +34,7 @@
   <main>
 
     <!-- ÉCRAN 1 — ACCUEIL -->
-    <section id="ecran-accueil" class="ecran">
+    <section id="ecran-accueil" class="ecran cache">
       <h2>Quizz</h2>
       <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
       <button type="button" id="btn-commencer">C'est parti !</button>
@@ -42,7 +42,7 @@
 
     <!-- ÉCRAN 2 — QUESTION -->
     <section id="ecran-question" class="ecran">
-      <section class="questions">
+      <div class="questions">
         <h2>Question / Bad Boys</h2>
         <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
 
@@ -58,15 +58,15 @@
         <div>
           <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10">Question 1/10</progress>
         </div>
-      </section>
-
-      <div class="imagen-camera">
-        <img src="images/camera.png" alt="projecteur" />
+      
       </div>
     </section>
-
+    <div class="imagen-camera">
+      <img src="images/camera.png" alt="projecteur" />
+    </div>
+    
     <!-- ÉCRAN 3 — RÉSULTATS -->
-    <section id="ecran-resultats" class="ecran">
+    <section id="ecran-resultats" class="ecran cache">
       <h2>Score :</h2>
 
       <div id="resultat-defaite">

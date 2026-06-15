@@ -122,6 +122,8 @@ main {
   box-shadow: var(--shadow);
   padding: 50px;
   position: relative;
+  /* clip-path: polygon(43% 13%, 100% 0, 100% 50%, 100% 100%, 0 100%, 0% 50%);
+  overflow: visible; */
 }
 
 .ecran h2 {
@@ -229,7 +231,7 @@ main {
 /* ── Caméra décorative ──────────────────── */
 .imagen-camera {
   position: absolute;
-  right: -100px;
+  right: 0px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -237,7 +239,7 @@ main {
 .imagen-camera img {
   width: 200px;
   filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
-  animation: float 5s ease-in-out infinite;
+  /* animation: float 5s ease-in-out infinite; */
 }
 
 /* ── Boutons de réponse ─────────────────── */
