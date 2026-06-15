@@ -36,14 +36,37 @@
   },
   {
     "id": 6,
-    "question": "Quel animal dort debout et rêve en courant ?",
-    "reponses": ["Le cheval", "La girafe", "Le cheval de mer", "Le lapin"],
+    "film": "Mama j'ai raté l'avion",
+    "question": "Où part la famille McCallister en vacances ?",
+    "reponses": ["Paris", "Monterrey", "New York", "Rome"],
     "bonne_reponse": 0
   },
   {
     "id": 7,
-    "question": "Combien de fois par jour bat un cœur humain en moyenne ?",
-    "reponses": ["50 000", "100 000", "200 000", "500 000"],
+    "film": "Terminator 2",
+    "question": "Quel est le nom du jeune garçon protégé par le T-800 ?",
+    "reponses": ["John Connor", "Kyle Reese", "Chito Cano", "Miles Dyson"],
+    "bonne_reponse": 0
+  },
+  {
+    "id": 8,
+    "film": "Lion King",
+    "question": "Quel animal est Timon ?",
+    "reponses": ["Un singe","Un suricate","Un lion","Un zèbre"],
+    "bonne_reponse": 1
+  },
+  {
+    "id": 9,
+    "film": "Forrest Gump",
+    "question": "Quelle entreprise Forrest Gump lance-t-il après son service dans l'armée ?",
+    "reponses": ["Papeleria El Guerrero", "Alabama Running Shoes", "Bubba Gump Shrimp Company", "Jenny's Bookstore"],
+    "bonne_reponse": 2
+  },
+  {
+    "id": 10,
+    "film": "Les Goonies",
+    "question": "Quel membre des Goonies est connu pour ses inventions farfelues ?",
+    "reponses": ["Mouth", "Data", "Chunk", "Sloth"],
     "bonne_reponse": 1
   }
 ]

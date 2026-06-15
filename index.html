@@ -1,70 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AdaQuiz</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-  </head>
 
-  <body>
-    <div class="images" aria-hidden="true">
-      <img src="images/block.png" alt="" class="decor block" />
-      <img src="images/popcorn.png" alt="" class="decor popcorn" />
-      <img src="images/ticket.png" alt="" class="decor ticket" />
-      <img src="images/tv.png" alt="" class="decor tv" />
-      <img src="images/vhs.png" alt="" class="decor vhs" />
-      <img src="images/walkman.png" alt="" class="decor walkman" />
-    </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdaQuiz</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
+</head>
 
-    <header>
-      <span>Adaquiz</span>
-      <h1>Cinéma 90's</h1>
-      <button type="button" id="btn-accueil">Accueil</button>
-    </header>
+<body>
 
-    <main>
-      <!-- ÉCRAN 1 — ACCUEIL -->
-    <div id="ecran-accueil" class="ecran cache">
+  <div class="images" aria-hidden="true">
+    <img src="images/block.png" alt="" class="decor block" />
+    <img src="images/popcorn.png" alt="" class="decor popcorn" />
+    <img src="images/ticket.png" alt="" class="decor ticket" />
+    <img src="images/tv.png" alt="" class="decor tv" />
+    <img src="images/vhs.png" alt="" class="decor vhs" />
+    <img src="images/walkman.png" alt="" class="decor walkman" />
+  </div>
+
+  <header>
+    <span>Adaquiz</span>
+    <h1>Cinéma 90's</h1>
+    <button type="button" id="btn-accueil">Accueil</button>
+  </header>
+
+  <main>
+
+    <!-- ÉCRAN 1 — ACCUEIL -->
+    <section id="ecran-accueil" class="ecran cache">
       <h2>Quizz</h2>
       <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
       <button type="button" id="btn-commencer">C'est parti !</button>
-    </div>
+    </section>
 
-      <!-- ÉCRAN 2 — QUESTION  -->
-      <div id="ecran-question" class="ecran cache">
-        <div class="questions">
-          <h2>Question / Bad Boys</h2>
-          <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
+    <!-- ÉCRAN 2 — QUESTION -->
+    <section id="ecran-question" class="ecran">
+      <div class="questions">
+        <h2>Question / Bad Boys</h2>
+        <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
 
-          <div id="zone-reponses">
-            <button type="button">Mike et Marcus</button>
-            <button type="button">Will et Martin</button>
-            <button type="button">Bonny et Clyde</button>
-            <button type="button">Denzel et James</button>
-          </div>
-
-          <progress
-            id="progress-bar"
-            value="1"
-            max="10"
-            aria-label="Question 1 sur 10"
-          ></progress>
+        <div id="zone-reponses">
+          <button type="button">Mike et Marcus</button>
+          <button type="button">Will et Martin</button>
+          <button type="button">Bonny et Clyde</button>
+          <button type="button">Denzel et James</button>
         </div>
 
-        <div class="imagen-camera">
-          <img src="images/camera.png" alt="proyecteur" />
+        <button type="button" id="btn-suivant">Question suivante</button>
+
+        <div>
+          <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10">Question 1/10</progress>
         </div>
+      
       </div>
-
-      <!-- ÉCRAN 3 — RÉSULTATS -->
-    <div id="ecran-resultats" class="ecran">
+    </section>
+    <div class="imagen-camera">
+      <img src="images/camera.png" alt="projecteur" />
+    </div>
+    
+    <!-- ÉCRAN 3 — RÉSULTATS -->
+    <section id="ecran-resultats" class="ecran cache">
       <h2>Score :</h2>
 
       <div id="resultat-defaite">
@@ -86,9 +88,11 @@
       </div>
 
       <button type="button" id="btn-rejouer">Rejouer</button>
-    </div>
-    </main>
+    </section>
 
-    <script src="script.js" defer></script>
-  </body>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+
 </html>
