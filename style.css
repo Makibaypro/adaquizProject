@@ -2,6 +2,10 @@
    ADAQUIZ — style.css
 ════════════════════════════════════════════ */
 
+.cache {
+  display: none;
+}
+
 /* ── VARIABLES ──────────────────────────── */
 :root {
   --mint:   #B1E4E3;
