@@ -240,21 +240,11 @@ main {
 
 #imagen-camera img{
   position: absolute;
-  width: 50%;
-  top: 13%;
-  left: 28%;
+  width: 82%;
+  top: -5%;
+  left: -17.5%;
   filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
   /* animation: float 5s ease-in-out infinite; */
-}
-
-#projection-light {
-  position: absolute;
-  background: linear-gradient(to right, rgba(0,0,0,0),rgba(217, 217, 95, 0.766));
-  clip-path: polygon(0 0, 100% 46%, 100% 54%, 0% 100%);
-  left: -13.5%;
-  bottom: 6%;
-  width: 50%;
-  height: 100%;
 }
 
 /* ── Boutons de réponse ─────────────────── */
