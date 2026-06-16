@@ -10,6 +10,15 @@
 // Tu n'as pas besoin de les modifier.
 //... Crée autant de constantes que d'éléments HTML à récupérer
 
+// ACCUEIL
+const titreQuiz = document.getElementById('titre-quiz')
+const descriptionQuiz = document.getElementById('description-quiz')
+const nbQuestions = document.getElementById('nb-questions')
+
+// POUR LES ECRANS
+const ecranAccueil  = document.getElementById('ecran-accueil')
+const ecranQuestion = document.getElementById('ecran-question')
+const ecranResultats= document.getElementById('ecran-resultats')
 
 // POUR LES BOUTTONS
 const btnCommencer  = document.getElementById('btn-commencer')
@@ -17,23 +26,24 @@ const btnSuivant    = document.getElementById('btn-suivant')
 const btnAccueil    = document.getElementById('btn-accueil')
 const btnRejouer    = document.getElementById('btn-rejouer')
 
-// POUR LES ECRANS
-const ecranAccueil  = document.getElementById('ecran-accueil')
-const ecranQuestion = document.getElementById('ecran-question')
-const ecranResultats= document.getElementById('ecran-resultats')
-
-const progressBar   = document.getElementById('progress-bar')
-const zoneReponses  = document.getElementById('zone-reponses')
+// QUESTION
+const compteurQuestion = document.getElementById('compteur-question')
+const texteQuestion = document.getElementById('texte-question')
 
 // RESULTAT
 const resultatDefaite  = document.getElementById('resultat-defaite')
 const resultatPassable = document.getElementById('resultat-passable')
 const resultatVictoire = document.getElementById('resultat-victoire')
 
+//
+const progressBar   = document.getElementById('progress-bar')
+const zoneReponses  = document.getElementById('zone-reponses')
+
 // SCORE
 const scoreDefaite  = document.getElementById('score-defaite')
 const scorePassable = document.getElementById('score-passable')
 const scoreVictoire = document.getElementById('score-victoire')
+
 
 
 // ── État du quiz ─────────────────────────────
@@ -92,25 +102,48 @@ const afficher = (ecran) => {
 //   6. Vider #liste-reponses, puis créer un bouton pour chaque réponse
 //      Chaque bouton doit appeler verifierReponse() au clic
 
-const afficherQuestion = () => {
-  // Écris ton code ici
+// RANDOMIZER
 
 function randomizer(tab){
-    let tabLength = tab.length;
-    let randomizedTab = [];
-
-    for(let i = 0; i < tabLength; i++) {
-        let random = Math.floor(Math.random() * (tabLength-i));
-        randomizedTab.push(tab[random]);
-        tab.splice(random,1);
-    }
-    return randomizedTab;
-}
-
-console.log(randomizer(tabQuestion));
+      let tabLength = tab.length;
+      let randomizedTab = [];
+  
+      for(let i = 0; i < tabLength; i++) {
+          let random = Math.floor(Math.random() * (tabLength-i));
+          randomizedTab.push(tab[random]);
+          tab.splice(random,1);
+      }
+      return randomizedTab;
+  };
 
 
-}
+
+const afficherQuestion = () => {
+  const question = questions[indexCourant]
+
+  const texteQuestion = document.querySelector("#ecran-question h3")
+  texteQuestion.textContent = question.question
+
+  btnSuivant.classList.add("cache")
+  zoneReponses.innerHTML = ""
+
+  const reponsesRandom = randomizer([...question.reponses])
+  reponsesRandom.forEach(reponse => {
+  const btn = document.createElement("button")
+  btn.textContent = reponse
+  btn.addEventListener('click', () => verifierReponse(reponse, question.bonneReponse))
+    zoneReponses.appendChild(btn)
+  })
+
+  progressBar.value = indexCourant + 1
+  progressBar.max = questions.length
+  
+  }
+
+
+
+
+
 
 
 // ── TODO : verifierReponse ───────────────────
