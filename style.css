@@ -214,8 +214,10 @@ main {
 ═══════════════════════════════════════════ */
 
 #ecran-question {
+  position: relative;
   padding: 25px;
   max-width: 800px;
+  height: 700px;
 }
 
 .questions {
@@ -223,21 +225,36 @@ main {
   flex-direction: column;
   gap: 10px;
   padding: 0 20px;
+  height: 100%;
 }
 
 
 /* ── Caméra décorative ──────────────────── */
-.imagen-camera {
+#containerCamera {
   position: absolute;
-  right: 0px;
-  top: 50%;
-  transform: translateY(-50%);
+  right: -50%;
+  top: 25%;
+  width: 50%;
+  height: 50%;
 }
 
-.imagen-camera img {
-  width: 200px;
+#imagen-camera img{
+  position: absolute;
+  width: 50%;
+  top: 13%;
+  left: 28%;
   filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
   /* animation: float 5s ease-in-out infinite; */
+}
+
+#projection-light {
+  position: absolute;
+  background: linear-gradient(to right, rgba(0,0,0,0),rgba(217, 217, 95, 0.766));
+  clip-path: polygon(0 0, 100% 46%, 100% 54%, 0% 100%);
+  left: -13.5%;
+  bottom: 6%;
+  width: 50%;
+  height: 100%;
 }
 
 /* ── Boutons de réponse ─────────────────── */
