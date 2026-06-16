@@ -8,9 +8,32 @@
 // ── Sélection des éléments DOM ──────────────
 // Ces lignes récupèrent les éléments HTML par leur id.
 // Tu n'as pas besoin de les modifier.
-
-const btnCommencer = document.getElementById('btn-commencer')
 //... Crée autant de constantes que d'éléments HTML à récupérer
+
+
+// POUR LES BOUTTONS
+const btnCommencer  = document.getElementById('btn-commencer')
+const btnSuivant    = document.getElementById('btn-suivant')
+const btnAccueil    = document.getElementById('btn-accueil')
+const btnRejouer    = document.getElementById('btn-rejouer')
+
+// POUR LES ECRANS
+const ecranAccueil  = document.getElementById('ecran-accueil')
+const ecranQuestion = document.getElementById('ecran-question')
+const ecranResultats= document.getElementById('ecran-resultats')
+
+const progressBar   = document.getElementById('progress-bar')
+const zoneReponses  = document.getElementById('zone-reponses')
+
+// RESULTAT
+const resultatDefaite  = document.getElementById('resultat-defaite')
+const resultatPassable = document.getElementById('resultat-passable')
+const resultatVictoire = document.getElementById('resultat-victoire')
+
+// SCORE
+const scoreDefaite  = document.getElementById('score-defaite')
+const scorePassable = document.getElementById('score-passable')
+const scoreVictoire = document.getElementById('score-victoire')
 
 
 // ── État du quiz ─────────────────────────────
@@ -48,6 +71,9 @@ const afficher = (ecran) => {
 }
 
 
+
+
+
 // ════════════════════════════════════════════
 //   TODO — Fonctions à compléter
 // ════════════════════════════════════════════
@@ -68,6 +94,22 @@ const afficher = (ecran) => {
 
 const afficherQuestion = () => {
   // Écris ton code ici
+
+function randomizer(tab){
+    let tabLength = tab.length;
+    let randomizedTab = [];
+
+    for(let i = 0; i < tabLength; i++) {
+        let random = Math.floor(Math.random() * (tabLength-i));
+        randomizedTab.push(tab[random]);
+        tab.splice(random,1);
+    }
+    return randomizedTab;
+}
+
+console.log(randomizer(tabQuestion));
+
+
 }
 
 
