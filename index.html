@@ -6,33 +6,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AdaQuiz</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet"
+  />
 </head>
 
 <body>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 1 — ACCUEIL
-       Affiché au départ. Caché quand on clique sur "Commencer".
-  ════════════════════════════════════════ -->
-  <section id="ecran-accueil" class="ecran">
+  <div class="images" aria-hidden="true">
+    <img src="images/block.png" alt="" class="decor block" />
+    <img src="images/popcorn.png" alt="" class="decor popcorn" />
+    <img src="images/ticket.png" alt="" class="decor ticket" />
+    <img src="images/tv.png" alt="" class="decor tv" />
+    <img src="images/vhs.png" alt="" class="decor vhs" />
+    <img src="images/walkman.png" alt="" class="decor walkman" />
+  </div>
 
-  </section>
+  <header>
+    <span>Adaquiz</span>
+    <h1>Cinéma 90's</h1>
+    <button type="button" id="btn-accueil">Accueil</button>
+  </header>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 2 — QUESTION
-       Caché au départ. Affiché pendant le quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-question" class="ecran cache">
+  <main>
 
-  </section>
+    <!-- ÉCRAN 1 — ACCUEIL -->
+    <section id="ecran-accueil" class="ecran cache">
+      <h2>Quizz</h2>
+      <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
+      <button type="button" id="btn-commencer">C'est parti !</button>
+    </section>
 
-  <!-- ═══════════════════════════════════════
-       ÉCRAN 3 — RÉSULTATS
-       Caché au départ. Affiché à la fin du quiz.
-  ════════════════════════════════════════ -->
-  <section id="ecran-resultats" class="ecran cache">
+    <!-- ÉCRAN 2 — QUESTION -->
+    <section id="ecran-question" class="ecran">
+      <article id="containerCamera">
+        <div id="imagen-camera">
+          <img src="images/CameraOn.png" alt="projecteur" />
+        </div>
+      </article>
+      <section class="questions">
+        <h2>Question / Bad Boys</h2>
+        <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
 
-  </section>
+        <div id="zone-reponses">
+          <button type="button">Mike et Marcus</button>
+          <button type="button">Will et Martin</button>
+          <button type="button">Bonny et Clyde</button>
+          <button type="button">Denzel et James</button>
+        </div>
+
+        <button type="button" id="btn-suivant">Question suivante</button>
+
+        <div>
+          <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10">Question 1/10</progress>
+        </div>
+      </section>
+    </section>
+
+    <!-- ÉCRAN 3 — RÉSULTATS -->
+    <section id="ecran-resultats" class="ecran cache">
+      <h2>Score :</h2>
+
+      <div id="resultat-defaite">
+        <h3>DÉFAITE</h3>
+        <p>Ton score est de : <strong id="score-defaite">4</strong></p>
+        <p>Quelqu'un a besoin de revoir certains classiques…</p>
+      </div>
+
+      <div id="resultat-passable">
+        <h3>PASSABLE</h3>
+        <p>Ton score est de : <strong id="score-passable">6</strong></p>
+        <p>T'as le droit à un bonbon. Bravo !</p>
+      </div>
+
+      <div id="resultat-victoire">
+        <h3>VICTOIRE</h3>
+        <p>Ton score est de : <strong id="score-victoire">8</strong></p>
+        <p>Bien joué ! Que veux-tu, on n'a pas tous ton temps !</p>
+      </div>
+
+      <button type="button" id="btn-rejouer">Rejouer</button>
+    </section>
+  </main>
 
   <script src="script.js" defer></script>
 </body>
