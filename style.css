@@ -43,18 +43,28 @@ body {
   z-index: 5;
 }
 
+/* .images::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(4,32,58,0.1), rgba(4, 32, 58, 0.3));
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  z-index: 10;
+} */
+
 .decor {
   position: absolute;
   opacity: .9;
   animation: float 5s ease-in-out infinite;
 }
 
-.block   { top: 10%;    left: 5%;  right: auto; width: 100px; height: auto; }
-.ticket  { top: 25%;   left: 1%;  right: auto; width: 180px; height: auto; }
-.walkman { bottom: 2%; left: 5%;  right: auto; width: 200px; height: auto; }
-.popcorn { top: 2%;    right: 5%; left: auto;  width: 180px; height: auto; }
-.tv      { top: 40%;   right: 1%; left: auto;  width: 180px; height: auto; }
-.vhs     { bottom: 5%; right: 5%; left: auto;  width: 200px; height: auto; }
+.block   { top: 10%;    left: 5%;  right: auto; width: 100px; height: auto; filter: blur(1px); }
+.ticket  { top: 25%;   left: 1%;  right: auto; width: 180px; height: auto; filter: blur(0px); }
+.walkman { bottom: 2%; left: 5%;  right: auto; width: 200px; height: auto; filter: blur(1px);}
+.popcorn { top: 2%;    right: 5%; left: auto;  width: 180px; height: auto; filter: blur(2px);}
+.tv      { top: 40%;   right: 1%; left: auto;  width: 180px; height: auto; filter: blur(2px);}
+.vhs     { bottom: 1%; right: 5%; left: auto;  width: 200px; height: auto; filter: blur(0px); opacity:0.7;}
 
 /* ── EN-TÊTE ────────────────────────────── */
 header {
