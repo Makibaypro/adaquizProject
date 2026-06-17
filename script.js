@@ -33,6 +33,7 @@ const buttonsTab = document.querySelectorAll("#zone-reponses button");
 const titreScoreResultat = document.querySelector("#ecran-resultats h3");
 const scoreResultat = document.querySelector("#score-victoire");
 const conclusion = document.querySelector("#scoreConclusion");
+const buttonRejouer = document.querySelector("#btn-rejouer");
 
 
 //... Crée autant de constantes que d'éléments HTML à récupérer
@@ -256,3 +257,11 @@ buttonsTab[2].addEventListener("click", () => {
 buttonsTab[3].addEventListener("click", () => {
   verifierReponse(3)
 });
+
+buttonRejouer.addEventListener("click", () => {
+  afficher(ecranQuestion);
+  indexCourant = 0;
+  score = 0;
+  questions = randomizer(questions);
+  afficherQuestion();
+})
