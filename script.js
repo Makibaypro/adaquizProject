@@ -27,6 +27,7 @@ const questionActuelle = document.querySelector(".questions h3");
 const progression = document.querySelector("#progress-bar");
 const buttonsTab = document.querySelectorAll("#zone-reponses button");
 const buttonSuivant = document.querySelector("#btn-suivant");
+const zoneButton = document.querySelector("#zone-reponses");
 
 // -- Appels pour écran des scores --
 const titreScoreResultat = document.querySelector("#ecran-resultats h3");
@@ -136,9 +137,6 @@ const afficherQuestion = () => {
 
 const verifierReponse = (indexChoisi) => {
   // Écris ton code ici
-buttonsTab.forEach((button, indexElement) => {
-    button.textContent = questions[indexCourant].reponses[indexElement];
-    button.addEventListener("click", () => {
         if(indexElement === questions[indexCourant].bonne_reponse) {
           buttonsTab[indexElement].classList.add("correct");
           trouve = true;
@@ -150,11 +148,10 @@ buttonsTab.forEach((button, indexElement) => {
           trouve = false;
           verifierReponse(trouve);
           }
-          buttonsTab.forEach((button) => {
+        buttonsTab.forEach((button) => {
           button.disabled = true;
-            })
-      })
-  });
+          })
+      
 }
 
 
