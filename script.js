@@ -25,9 +25,9 @@ const nbQuestions = document.querySelector("#nbQuestions");
 const film = document.querySelector(".questions h2");
 const questionActuelle = document.querySelector(".questions h3");
 const progression = document.querySelector("#progress-bar");
-const buttonsTab = document.querySelectorAll("#zone-reponses button");
 const buttonSuivant = document.querySelector("#btn-suivant");
-const zoneButton = document.querySelector("#zone-reponses");
+const buttonsTab = document.querySelectorAll("#zone-reponses button");
+
 
 // -- Appels pour écran des scores --
 const titreScoreResultat = document.querySelector("#ecran-resultats h3");
@@ -137,20 +137,18 @@ const afficherQuestion = () => {
 
 const verifierReponse = (indexChoisi) => {
   // Écris ton code ici
-        if(indexElement === questions[indexCourant].bonne_reponse) {
-          buttonsTab[indexElement].classList.add("correct");
-          trouve = true;
-          verifierReponse(trouve);
+        if(indexChoisi === questions[indexCourant].bonne_reponse) {
+          buttonsTab[indexChoisi].classList.add("correct");
+          score++;
           } 
-        else if (indexElement !== questions[indexCourant].bonne_reponse) {
-          buttonsTab[indexElement].classList.add("faux");
+        else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
+          buttonsTab[indexChoisi].classList.add("faux");
           buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
-          trouve = false;
-          verifierReponse(trouve);
           }
         buttonsTab.forEach((button) => {
           button.disabled = true;
-          })
+          });
+      buttonSuivant.classList.remove("cache");
       
 }
 
@@ -223,23 +221,38 @@ buttonAccueil.addEventListener("click", () =>{
 })
 
 buttonSuivant.addEventListener("click",() => {
-  indexCourant++;
-  console.log("Affiche index :" + indexCourant);
-  console.log("Affichage score :" + score);
-  console.log("affichage longueur :" + questions.length);
-  if(indexCourant === questions.length) {
-    afficherResultats();
-    } else {
-    afficherQuestion();
-  }
+    indexCourant++;
+    console.log("Affiche index :" + indexCourant);
+    console.log("Affichage score :" + score);
+    console.log("affichage longueur :" + questions.length);
+    if(indexCourant === questions.length) {
+      afficherResultats();
+      } else {
+      afficherQuestion();
+    }
 
-  console.log("Affichage score :" + score);
-
-  buttonsTab.forEach((button) => {
-    button.classList.remove("faux");
-    button.classList.remove("correct");
-    button.disabled = false;
-  })
+    console.log("Affichage score :" + score);
+    
+    buttonSuivant.classList.add("cache");
+    buttonsTab.forEach((button) => {
+      button.classList.remove("faux");
+      button.classList.remove("correct");
+      button.disabled = false;
+    })
 });
 
+buttonsTab[0].addEventListener("click", () => {
+  verifierReponse(0)
+});
 
+buttonsTab[1].addEventListener("click", () => {
+  verifierReponse(1)
+});
+
+buttonsTab[2].addEventListener("click", () => {
+  verifierReponse(2)
+});
+
+buttonsTab[3].addEventListener("click", () => {
+  verifierReponse(3)
+});
