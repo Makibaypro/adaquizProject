@@ -32,8 +32,8 @@ const titreScoreResultat = document.querySelector("#ecran-resultats h3");
 const scoreResultat = document.querySelector("#scoreResultat");
 const conclusion = document.querySelector("#scoreConclusion");
 
-//... Crée autant de constantes que d'éléments HTML à récupérer
 
+//... Crée autant de constantes que d'éléments HTML à récupérer
 
 // ── État du quiz ─────────────────────────────
 // Ces variables stockent les données en cours de partie.
@@ -69,6 +69,9 @@ const afficher = (ecran) => {
   ecranResultats.classList.add('cache')
   ecran.classList.remove('cache')
 }
+
+
+
 
 
 // ════════════════════════════════════════════
@@ -109,6 +112,7 @@ const afficherQuestion = () => {
   questionActuelle.textContent = questions[indexCourant].question;
   progression.ariaValueText = (`Question ${indexCourant+1} sur 10`);
   progression.value = indexCourant+1;
+  progression.max = questions.length;
 
   buttonsTab.forEach((button, indexElement) => {
     button.textContent = questions[indexCourant].reponses[indexElement];
@@ -117,6 +121,7 @@ const afficherQuestion = () => {
       });
   });
 }
+
 
 
 // ── TODO : verifierReponse ───────────────────
@@ -144,7 +149,9 @@ else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
     buttonsTab[indexChoisi].classList.add("faux");
     buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
   }
-
+  buttonsTab.forEach((button) => {
+    button.disabled = true;
+  })
 }
 
 
@@ -188,3 +195,14 @@ const afficherResultats = () => {
 //   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
 
 // Écris ton code ici
+btnCommencer.addEventListener("click", () => {
+  afficher(ecranQuestion);
+});
+
+buttonSuivant.addEventListener("click", () => {
+  if(indexCourant < questions.length) {
+    indexCourant++;
+  }
+})
+
+console.log(indexCourant);
