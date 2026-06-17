@@ -205,6 +205,7 @@ btnCommencer.addEventListener("click", () => {
   score = 0;
   console.log(indexCourant);
   afficherQuestion();
+  buttonSuivant.classList.add("cache");
 
   buttonsTab.forEach((button) => {
     button.classList.remove("faux");
@@ -219,6 +220,8 @@ buttonAccueil.addEventListener("click", () =>{
   score = 0;
   questions = randomizer(questions);
   console.log(indexCourant);
+  buttonSuivant.classList.add("cache");
+
 })
 
 buttonSuivant.addEventListener("click",() => {
