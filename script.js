@@ -9,7 +9,29 @@
 // Ces lignes récupèrent les éléments HTML par leur id.
 // Tu n'as pas besoin de les modifier.
 
-const btnCommencer = document.getElementById('btn-commencer')
+const btnCommencer = document.getElementById('btn-commencer');
+//-- Les 3 écrans sont appelés ici -- 
+const ecranAccueil = document.querySelector("#ecran-accueil");
+const ecranQuestion = document.querySelector("#ecran-question");
+const ecranResultats = document.querySelector("#ecran-resultats");
+
+// -- Appels pour écran d'accueil --
+const titreQuiz = document.querySelector("header span");
+const descriptionQuiz = document.querySelector("#ecran-accueil p");
+const nbQuestions = document.querySelector("#nbQuestions");
+
+// -- Appels pour écran questions --
+const film = document.querySelector(".questions h2");
+const questionActuelle = document.querySelector(".questions h3");
+const progression = document.querySelector("#progress-bar");
+const buttonsTab = document.querySelectorAll("#zone-reponses button");
+const buttonSuivant = document.querySelector("#btn-suivant");
+
+// -- Appels pour écran des scores --
+const titreScoreResultat = document.querySelector("#ecran-resultats h3");
+const scoreResultat = document.querySelector("#scoreResultat");
+const conclusion = document.querySelector("#scoreConclusion");
+
 //... Crée autant de constantes que d'éléments HTML à récupérer
 
 
@@ -26,13 +48,14 @@ let score = 0    // nombre de bonnes réponses
 // Cette fonction est déjà écrite.
 // Elle charge le fichier questions.json et remplit l'écran d'accueil.
 
-fetch('questions.json')
+fetch('./questions.json')
   .then(response => response.json())
   .then(data => {
-    questions = data
-    titreQuiz.textContent = 'AdaQuiz'
-    descriptionQuiz.textContent = 'Ton quiz personnalisé'
-    nbQuestions.textContent = questions.length + ' questions'
+    questions = randomizer(data);
+    afficherQuestion();
+    titreQuiz.textContent = 'AdaQuiz';
+    descriptionQuiz.textContent = 'Ton quiz personnalisé';
+    nbQuestions.textContent = questions.length + ' questions';
   })
 
 
@@ -52,6 +75,20 @@ const afficher = (ecran) => {
 //   TODO — Fonctions à compléter
 // ════════════════════════════════════════════
 
+//--- Function pour randomiser l'ordre des questions ----
+
+function randomizer(tableau){
+    let tableauLength = tableau.length;
+    let randomizedTableau = [];
+
+    for(let i = 0; i < tableauLength; i++) {
+        let random = Math.floor(Math.random() * (tableauLength-i));
+        randomizedTableau.push(tableau[random]);
+        tableau.splice(random,1);
+    }
+    return randomizedTableau;
+}
+
 
 // ── TODO : afficherQuestion ──────────────────
 // Cette fonction doit afficher la question en cours.
@@ -68,6 +105,17 @@ const afficher = (ecran) => {
 
 const afficherQuestion = () => {
   // Écris ton code ici
+  film.textContent = `Question / ${questions[indexCourant].film}`
+  questionActuelle.textContent = questions[indexCourant].question;
+  progression.ariaValueText = (`Question ${indexCourant+1} sur 10`);
+  progression.value = indexCourant+1;
+
+  buttonsTab.forEach((button, indexElement) => {
+    button.textContent = questions[indexCourant].reponses[indexElement];
+    button.addEventListener("click", () => { 
+        verifierReponse(indexElement);
+      });
+  });
 }
 
 
@@ -85,6 +133,18 @@ const afficherQuestion = () => {
 
 const verifierReponse = (indexChoisi) => {
   // Écris ton code ici
+buttonSuivant.classList.remove("cache");
+console.log(indexChoisi, questions[indexCourant].bonne_reponse);
+
+if(indexChoisi === questions[indexCourant].bonne_reponse) {
+  buttonsTab[indexChoisi].classList.add("correct");
+  score++;
+  } 
+else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
+    buttonsTab[indexChoisi].classList.add("faux");
+    buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
+  }
+
 }
 
 
@@ -98,6 +158,24 @@ const verifierReponse = (indexChoisi) => {
 
 const afficherResultats = () => {
   // Écris ton code ici
+
+  afficher(ecranResultats);
+
+  if(score <= 5 ){
+    titreScoreResultat.textContent = "DÉFAITE";
+    scoreResultat.textContent = score;
+    conclusion.textContent = "Quelqu'un a besoin de revoir certains classiques…";
+  } 
+  else if ( score > 5 && score < 8 ) {
+    titreScoreResultat.textContent = "PASSABLE";
+    scoreResultat.textContent = score;
+    conclusion.textContent = "T'as le droit à un bonbon. Bravo !";
+  } 
+  else {
+    titreScoreResultat.textContent = "VICTOIRE";
+    scoreResultat.textContent = score;
+    conclusion.textContent = "Bien joué ! Que veux-tu, on n'a pas tous ton temps !";
+  }
 }
 
 

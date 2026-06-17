@@ -217,7 +217,11 @@ main {
   position: relative;
   padding: 25px;
   max-width: 800px;
-  height: 700px;
+  height: 600px;
+}
+
+.visibility {
+  
 }
 
 .questions {
@@ -228,12 +232,19 @@ main {
   height: 100%;
 }
 
+.questions h3{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+  height: 75px
+}
 
 /* ── Caméra décorative ──────────────────── */
 #containerCamera {
   position: absolute;
   right: -50%;
-  top: 25%;
+  top: 35%;
   width: 50%;
   height: 50%;
 }
@@ -254,6 +265,30 @@ main {
   border-radius: 0px;
   background: linear-gradient(135deg, var(--mint), var(--green));
   color: var(--dark);
+}
+
+#zone-reponses button.correct {
+  background: linear-gradient(135deg, var(--green), var(--green));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.correct:hover {
+  background: linear-gradient(135deg, var(--green), var(--green));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.faux {
+  background: linear-gradient(135deg, red, red);
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.faux:hover {
+  background: linear-gradient(135deg, red, red);
+  color: var(--dark);
+  transform: translateY(-3px);
 }
 
 #zone-reponses button:hover {
