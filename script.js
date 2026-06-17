@@ -35,42 +35,6 @@ const conclusion = document.querySelector("#scoreConclusion");
 
 //... Crée autant de constantes que d'éléments HTML à récupérer
 
-// ACCUEIL
-const titreQuiz = document.getElementById('titre-quiz')
-const descriptionQuiz = document.getElementById('description-quiz')
-const nbQuestions = document.getElementById('nb-questions')
-
-// POUR LES ECRANS
-const ecranAccueil  = document.getElementById('ecran-accueil')
-const ecranQuestion = document.getElementById('ecran-question')
-const ecranResultats= document.getElementById('ecran-resultats')
-
-// POUR LES BOUTTONS
-const btnCommencer  = document.getElementById('btn-commencer')
-const btnSuivant    = document.getElementById('btn-suivant')
-const btnAccueil    = document.getElementById('btn-accueil')
-const btnRejouer    = document.getElementById('btn-rejouer')
-
-// QUESTION
-const compteurQuestion = document.getElementById('compteur-question')
-const texteQuestion = document.getElementById('texte-question')
-
-// RESULTAT
-const resultatDefaite  = document.getElementById('resultat-defaite')
-const resultatPassable = document.getElementById('resultat-passable')
-const resultatVictoire = document.getElementById('resultat-victoire')
-
-//
-const progressBar   = document.getElementById('progress-bar')
-const zoneReponses  = document.getElementById('zone-reponses')
-
-// SCORE
-const scoreDefaite  = document.getElementById('score-defaite')
-const scorePassable = document.getElementById('score-passable')
-const scoreVictoire = document.getElementById('score-victoire')
-
-
-
 // ── État du quiz ─────────────────────────────
 // Ces variables stockent les données en cours de partie.
 // Tu n'as pas besoin de les modifier.
@@ -164,7 +128,7 @@ const afficherQuestion = () => {
   questionActuelle.textContent = questions[indexCourant].question;
   progression.ariaValueText = (`Question ${indexCourant+1} sur 10`);
   progression.value = indexCourant+1;
-  progressBar.max = questions.length;
+  progression.max = questions.length;
 
   buttonsTab.forEach((button, indexElement) => {
     button.textContent = questions[indexCourant].reponses[indexElement];
