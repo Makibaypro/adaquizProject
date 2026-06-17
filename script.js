@@ -10,6 +10,7 @@
 // Tu n'as pas besoin de les modifier.
 
 const btnCommencer = document.getElementById('btn-commencer');
+const buttonAccueil = document.querySelector("#btn-accueil");
 //-- Les 3 écrans sont appelés ici -- 
 const ecranAccueil = document.querySelector("#ecran-accueil");
 const ecranQuestion = document.querySelector("#ecran-question");
@@ -29,7 +30,7 @@ const buttonSuivant = document.querySelector("#btn-suivant");
 
 // -- Appels pour écran des scores --
 const titreScoreResultat = document.querySelector("#ecran-resultats h3");
-const scoreResultat = document.querySelector("#scoreResultat");
+const scoreResultat = document.querySelector("#score-victoire");
 const conclusion = document.querySelector("#scoreConclusion");
 
 
@@ -52,10 +53,9 @@ fetch('./questions.json')
   .then(response => response.json())
   .then(data => {
     questions = randomizer(data);
-    afficherQuestion();
     titreQuiz.textContent = 'AdaQuiz';
-    descriptionQuiz.textContent = 'Ton quiz personnalisé';
-    nbQuestions.textContent = questions.length + ' questions';
+    descriptionQuiz.textContent = 'Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !';
+    nbQuestions.textContent = " " + questions.length + ' questions';
   })
 
 
@@ -108,6 +108,9 @@ function randomizer(tableau){
 
 const afficherQuestion = () => {
   // Écris ton code ici
+  console.log(questions);
+  console.log("index afficher questions :" + indexCourant);
+  let trouve = false;
   film.textContent = `Question / ${questions[indexCourant].film}`
   questionActuelle.textContent = questions[indexCourant].question;
   progression.ariaValueText = (`Question ${indexCourant+1} sur 10`);
@@ -115,14 +118,9 @@ const afficherQuestion = () => {
   progression.max = questions.length;
 
   buttonsTab.forEach((button, indexElement) => {
-    button.textContent = questions[indexCourant].reponses[indexElement];
-    button.addEventListener("click", () => { 
-        verifierReponse(indexElement);
-      });
+      button.textContent = questions[indexCourant].reponses[indexElement];
   });
 }
-
-
 
 // ── TODO : verifierReponse ───────────────────
 // Cette fonction est appelée quand une apprenante clique sur une réponse.
@@ -138,20 +136,25 @@ const afficherQuestion = () => {
 
 const verifierReponse = (indexChoisi) => {
   // Écris ton code ici
-buttonSuivant.classList.remove("cache");
-console.log(indexChoisi, questions[indexCourant].bonne_reponse);
-
-if(indexChoisi === questions[indexCourant].bonne_reponse) {
-  buttonsTab[indexChoisi].classList.add("correct");
-  score++;
-  } 
-else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
-    buttonsTab[indexChoisi].classList.add("faux");
-    buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
-  }
-  buttonsTab.forEach((button) => {
-    button.disabled = true;
-  })
+buttonsTab.forEach((button, indexElement) => {
+    button.textContent = questions[indexCourant].reponses[indexElement];
+    button.addEventListener("click", () => {
+        if(indexElement === questions[indexCourant].bonne_reponse) {
+          buttonsTab[indexElement].classList.add("correct");
+          trouve = true;
+          verifierReponse(trouve);
+          } 
+        else if (indexElement !== questions[indexCourant].bonne_reponse) {
+          buttonsTab[indexElement].classList.add("faux");
+          buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
+          trouve = false;
+          verifierReponse(trouve);
+          }
+          buttonsTab.forEach((button) => {
+          button.disabled = true;
+            })
+      })
+  });
 }
 
 
@@ -178,10 +181,15 @@ const afficherResultats = () => {
     scoreResultat.textContent = score;
     conclusion.textContent = "T'as le droit à un bonbon. Bravo !";
   } 
-  else {
+  else if ( score >= 8 ) {
     titreScoreResultat.textContent = "VICTOIRE";
     scoreResultat.textContent = score;
     conclusion.textContent = "Bien joué ! Que veux-tu, on n'a pas tous ton temps !";
+  } 
+  else if (score < 0 || score > 10) {
+    titreScoreResultat.textContent = "Ooops";
+    scoreResultat.textContent = score;
+    conclusion.textContent = "Des lutins malicieux ont joué avec ton score !";
   }
 }
 
@@ -197,12 +205,44 @@ const afficherResultats = () => {
 // Écris ton code ici
 btnCommencer.addEventListener("click", () => {
   afficher(ecranQuestion);
+  indexCourant = 0;
+  score = 0;
+  console.log(indexCourant);
+  afficherQuestion();
+
+  buttonsTab.forEach((button) => {
+    button.classList.remove("faux");
+    button.classList.remove("correct");
+    button.disabled = false;
+  });
 });
 
-buttonSuivant.addEventListener("click", () => {
-  if(indexCourant < questions.length) {
-    indexCourant++;
-  }
+buttonAccueil.addEventListener("click", () =>{
+  afficher(ecranAccueil);
+  indexCourant = 0;
+  score = 0;
+  questions = randomizer(questions);
+  console.log(indexCourant);
 })
 
-console.log(indexCourant);
+buttonSuivant.addEventListener("click",() => {
+  indexCourant++;
+  console.log("Affiche index :" + indexCourant);
+  console.log("Affichage score :" + score);
+  console.log("affichage longueur :" + questions.length);
+  if(indexCourant === questions.length) {
+    afficherResultats();
+    } else {
+    afficherQuestion();
+  }
+
+  console.log("Affichage score :" + score);
+
+  buttonsTab.forEach((button) => {
+    button.classList.remove("faux");
+    button.classList.remove("correct");
+    button.disabled = false;
+  })
+});
+
+

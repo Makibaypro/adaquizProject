@@ -12,7 +12,6 @@
     href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet"
   />
-     <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -35,52 +34,53 @@
   <main>
 
     <!-- ÉCRAN 1 — ACCUEIL -->
-    <section id="ecran-accueil" class="ecran cache">
+    <section id="ecran-accueil" class="ecran">
       <h2>Quizz</h2>
       <p>Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !</p>
-      <p>Nombre de questions :<strong id="nbQuestions"></strong></p>
       <button type="button" id="btn-commencer">C'est parti !</button>
+      <p>Nombre de Question : <strong id="nbQuestions"></strong></p>
     </section>
 
     <!-- ÉCRAN 2 — QUESTION -->
-    <section id="ecran-question" class="ecran">
-      <article id="containerCamera">
-        <div id="imagen-camera">
-          <img src="images/CameraOn.png" alt="projecteur" />
-        </div>
-      </article>
-      <section class="questions">
-        <h2>Question / Nom Film</h2>
-        <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
+     <section id="ecran-question" class="ecran cache">
+          <section id="blocQuestionReponse">
+               <article id="containerCamera">
+               <div id="imagen-camera">
+                    <img src="images/CameraOn.png" alt="projecteur" />
+               </div>
+               </article>
+               <section class="questions">
+               <h2>Question / Bad Boys</h2>
+               <h3>Comment s'appelle le duo de policiers des films Bad Boys ?</h3>
 
-        <div id="zone-reponses">
-          <button type="button">Mike et Marcus</button>
-          <button type="button">Will et Martin</button>
-          <button type="button">Bonny et Clyde</button>
-          <button type="button">Denzel et James</button>
-        </div>
-
-        <div>
-          <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10">Question 1/10</progress>
-        </div>
-
-           <button type="button" id="btn-suivant" class="cache">Question suivante</button>
-      </section>
-    </section>
-
+               <div id="zone-reponses">
+                    <button type="button">Mike et Marcus</button>
+                    <button type="button">Will et Martin</button>
+                    <button type="button">Bonny et Clyde</button>
+                    <button type="button">Denzel et James</button>
+               </div>
+               <div>
+                    <progress id="progress-bar" value="1" max="10" aria-label="Question 1 sur 10">Question 1/10</progress>
+               </div>
+               </section>
+          </section>
+          <button type="button" id="btn-suivant">Question suivante</button>
+     </section>
     <!-- ÉCRAN 3 — RÉSULTATS -->
     <section id="ecran-resultats" class="ecran cache">
       <h2>Score :</h2>
 
       <div id="resultat-victoire">
         <h3>VICTOIRE</h3>
-        <p>Ton score est de : <strong id="scoreResultat">8</strong></p>
-        <p id="scoreConclusion">Bien joué ! Que veux-tu, on n'a pas tous ton temps !</p>
+        <p>Ton score est de : <strong id="score-victoire">8</strong></p>
+        <p id="scoreConclusion" >Bien joué ! Que veux-tu, on n'a pas tous ton temps !</p>
       </div>
 
       <button type="button" id="btn-rejouer">Rejouer</button>
     </section>
   </main>
+
+  <script src="script.js" defer></script>
 </body>
 
 </html>
