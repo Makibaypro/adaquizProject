@@ -106,22 +106,6 @@ function randomizer(tableau){
 //   6. Vider #liste-reponses, puis créer un bouton pour chaque réponse
 //      Chaque bouton doit appeler verifierReponse() au clic
 
-// RANDOMIZER
-
-function randomizer(tab){
-      let tabLength = tab.length;
-      let randomizedTab = [];
-  
-      for(let i = 0; i < tabLength; i++) {
-          let random = Math.floor(Math.random() * (tabLength-i));
-          randomizedTab.push(tab[random]);
-          tab.splice(random,1);
-      }
-      return randomizedTab;
-  };
-
-
-
 const afficherQuestion = () => {
   // Écris ton code ici
   film.textContent = `Question / ${questions[indexCourant].film}`
@@ -165,7 +149,9 @@ else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
     buttonsTab[indexChoisi].classList.add("faux");
     buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
   }
-
+  buttonsTab.forEach((button) => {
+    button.disabled = true;
+  })
 }
 
 
@@ -209,3 +195,14 @@ const afficherResultats = () => {
 //   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
 
 // Écris ton code ici
+btnCommencer.addEventListener("click", () => {
+  afficher(ecranQuestion);
+});
+
+buttonSuivant.addEventListener("click", () => {
+  if(indexCourant < questions.length) {
+    indexCourant++;
+  }
+})
+
+console.log(indexCourant);
