@@ -11,17 +11,18 @@
 
 const btnCommencer = document.getElementById('btn-commencer');
 const buttonAccueil = document.querySelector("#btn-accueil");
-//-- Les 3 écrans sont appelés ici -- 
+
+//-- Les 3 écrans sont attribués ici -- 
 const ecranAccueil = document.querySelector("#ecran-accueil");
 const ecranQuestion = document.querySelector("#ecran-question");
 const ecranResultats = document.querySelector("#ecran-resultats");
 
-// -- Appels pour écran d'accueil --
+// -- Variables pour écran d'accueil --
 const titreQuiz = document.querySelector("header span");
 const descriptionQuiz = document.querySelector("#ecran-accueil p");
 const nbQuestions = document.querySelector("#nbQuestions");
 
-// -- Appels pour écran questions --
+// -- Variables pour écran questions --
 const film = document.querySelector(".questions h2");
 const questionActuelle = document.querySelector(".questions h3");
 const progression = document.querySelector("#progress-bar");
@@ -29,7 +30,7 @@ const buttonSuivant = document.querySelector("#btn-suivant");
 const buttonsTab = document.querySelectorAll("#zone-reponses button");
 
 
-// -- Appels pour écran des scores --
+// -- Variables pour écran des scores --
 const titreScoreResultat = document.querySelector("#ecran-resultats h3");
 const scoreResultat = document.querySelector("#score-victoire");
 const conclusion = document.querySelector("#scoreConclusion");
@@ -54,7 +55,15 @@ let score = 0    // nombre de bonnes réponses
 fetch('./questions.json')
   .then(response => response.json())
   .then(data => {
+
+    // -- Ici on fait un aléatoire pour l'ordre des questions à chaque chargement de page --
     questions = randomizer(data);
+    // -- Ici on fait un aléatoire pour l'ordre des réponses à chaque chargement de page --
+    questions.forEach((question) => {
+      question.reponses = randomizer(question.reponses);
+    })
+
+    // -- Ici on change le titre, description et l'affichage du nombre de question --
     titreQuiz.textContent = 'AdaQuiz';
     descriptionQuiz.textContent = 'Bienvenu(e) sur notre Quizz sur le thème du cinéma des années 90 !';
     nbQuestions.textContent = " " + questions.length + ' questions';
@@ -81,7 +90,9 @@ const afficher = (ecran) => {
 // ════════════════════════════════════════════
 
 //--- Function pour randomiser l'ordre des questions ----
-
+//--- Récupère un tableau, prend un élément via l'index et le copie dans un nouveau tableau,
+//--- Puis supprime l'élément copié sur le tableau d'origine pour ne pas retomber sur la même
+//--- question.
 function randomizer(tableau){
     let tableauLength = tableau.length;
     let randomizedTableau = [];
@@ -110,15 +121,15 @@ function randomizer(tableau){
 
 const afficherQuestion = () => {
   // Écris ton code ici
-  console.log(questions);
-  console.log("index afficher questions :" + indexCourant);
-  let trouve = false;
+
+  //---Ici on affiche les informations liés à la question ---
   film.textContent = `Question / ${questions[indexCourant].film}`
   questionActuelle.textContent = questions[indexCourant].question;
   progression.ariaValueText = (`Question ${indexCourant+1} sur 10`);
   progression.value = indexCourant+1;
   progression.max = questions.length;
 
+  //--- Affichage des réponses possible sur chaque boutons ---
   buttonsTab.forEach((button, indexElement) => {
       button.textContent = questions[indexCourant].reponses[indexElement];
   });
@@ -138,18 +149,30 @@ const afficherQuestion = () => {
 
 const verifierReponse = (indexChoisi) => {
   // Écris ton code ici
-        if(indexChoisi === questions[indexCourant].bonne_reponse) {
-          buttonsTab[indexChoisi].classList.add("correct");
-          score++;
-          } 
-        else if (indexChoisi !== questions[indexCourant].bonne_reponse) {
-          buttonsTab[indexChoisi].classList.add("faux");
-          buttonsTab[questions[indexCourant].bonne_reponse].classList.add("correct");
-          }
-        buttonsTab.forEach((button) => {
-          button.disabled = true;
-          });
-      buttonSuivant.classList.remove("cache");
+  //--- on vérifie si la réponse choisi correspond avec la bonne réponse.
+  //--- La comparaison se fait en "string" pour pouvoir suivre l'aléatoire
+  //--- et non avec un index. Puis on chance la couleur grâce à l'ajout de la classe.
+  if(buttonsTab[indexChoisi].textContent === questions[indexCourant].bonne_reponse) {
+    buttonsTab[indexChoisi].classList.add("correct");
+    score++;
+    } 
+  //--- si la réponse n'est pas la même alors on on change la classe pour que le 
+  //--- bouton soit rouge. Puis on vérifie quel bouton à la bonne réponse pour lui
+  //--- attribuer la bonne classe pour une couleur verte.
+  else if (buttonsTab[indexChoisi].textContent !== questions[indexCourant].bonne_reponse) {
+    buttonsTab[indexChoisi].classList.add("faux");
+    for (let i = 0; i < buttonsTab.length;i++){
+      if(buttonsTab[i].textContent === questions[indexCourant].bonne_reponse){
+          buttonsTab[i].classList.add("correct");
+        }
+      }
+    }
+  //--- On désactive ensuite les boutons pour éviter la triche et autre soucis.
+  buttonsTab.forEach((button) => {
+    button.disabled = true;
+    });
+  //--- On affiche enfin le bouton suivant.
+  buttonSuivant.classList.remove("cache");
       
 }
 
@@ -165,14 +188,16 @@ const verifierReponse = (indexChoisi) => {
 const afficherResultats = () => {
   // Écris ton code ici
 
+//--- On affiche via cette fonction l'ecran des résultats.
   afficher(ecranResultats);
 
-  if(score <= 5 ){
+  //--- On compare le score pour définir quelle conclusion on affichera.
+  if(score <= 4 ){
     titreScoreResultat.textContent = "DÉFAITE";
     scoreResultat.textContent = score;
     conclusion.textContent = "Quelqu'un a besoin de revoir certains classiques…";
   } 
-  else if ( score > 5 && score < 8 ) {
+  else if ( score > 4 && score < 8 ) {
     titreScoreResultat.textContent = "PASSABLE";
     scoreResultat.textContent = score;
     conclusion.textContent = "T'as le droit à un bonbon. Bravo !";
@@ -182,7 +207,9 @@ const afficherResultats = () => {
     scoreResultat.textContent = score;
     conclusion.textContent = "Bien joué ! Que veux-tu, on n'a pas tous ton temps !";
   } 
-  else if (score < 0 || score > 10) {
+
+  //--- Simple sécurité en cas de bug de score si il sort de la zone prévue.
+  else if (score < 0 || score > questions.length) {
     titreScoreResultat.textContent = "Ooops";
     scoreResultat.textContent = score;
     conclusion.textContent = "Des lutins malicieux ont joué avec ton score !";
@@ -199,11 +226,14 @@ const afficherResultats = () => {
 //   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
 
 // Écris ton code ici
+
+//--- Bouton de lancement du quizz. Change l'affichage et met le score et index 
+//--- de question a 0. On ajoute la classe cache au bouton suivant par sécurité.
+//--- On enlève aussi les classes de vérification sur les boutons et on les activent.
 btnCommencer.addEventListener("click", () => {
   afficher(ecranQuestion);
   indexCourant = 0;
   score = 0;
-  console.log(indexCourant);
   afficherQuestion();
   buttonSuivant.classList.add("cache");
 
@@ -214,29 +244,37 @@ btnCommencer.addEventListener("click", () => {
   });
 });
 
+
+//--- Bouton de retour à l'accueil. On remet les compteurs à 0 et on rend les 
+//--- questions et les réponses aléatoires à nouveau. On recache aussi le bouton
+//--- suivant.
 buttonAccueil.addEventListener("click", () =>{
   afficher(ecranAccueil);
   indexCourant = 0;
   score = 0;
   questions = randomizer(questions);
-  console.log(indexCourant);
+  questions.forEach((question) => {
+      question.reponses = randomizer(question.reponses);
+    })
   buttonSuivant.classList.add("cache");
 
 })
 
+
+//--- Bouton pour afficher la question suivante. On ajoute 1 à l'index pour 
+//--- accéder à la prochaine question. On vérifie que l'index ne va pas chercher
+//--- une question qui ne serait pas dans le tableau avec if. Si l'index sort
+//--- alors on affiche l'écran des résultats.
 buttonSuivant.addEventListener("click",() => {
     indexCourant++;
-    console.log("Affiche index :" + indexCourant);
-    console.log("Affichage score :" + score);
-    console.log("affichage longueur :" + questions.length);
     if(indexCourant === questions.length) {
       afficherResultats();
       } else {
       afficherQuestion();
-    }
+    };
 
-    console.log("Affichage score :" + score);
-    
+    //--- On actualise les classes des boutons pour cacher suivant et réactiver
+    //--- les autres boutons.
     buttonSuivant.classList.add("cache");
     buttonsTab.forEach((button) => {
       button.classList.remove("faux");
@@ -245,6 +283,8 @@ buttonSuivant.addEventListener("click",() => {
     })
 });
 
+//--- Ici on viens chercher nos boutons réponses individuellement pour avoir 
+//--- un détecteur de click sur chacun d'eux.
 buttonsTab[0].addEventListener("click", () => {
   verifierReponse(0)
 });
@@ -261,10 +301,16 @@ buttonsTab[3].addEventListener("click", () => {
   verifierReponse(3)
 });
 
+//--- Le bouton rejouer nous permet de revenir sur la première question après
+//--- avec refait un aléatoire sur les questions et les réponses et remis les 
+//--- scores à 0.
 buttonRejouer.addEventListener("click", () => {
   afficher(ecranQuestion);
   indexCourant = 0;
   score = 0;
   questions = randomizer(questions);
+  questions.forEach((question) => {
+      question.reponses = randomizer(question.reponses);
+    })
   afficherQuestion();
 })
