@@ -40,7 +40,7 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 10;
 }
 
 .decor {
@@ -50,11 +50,11 @@ body {
 }
 
 .block   { top: 10%;    left: 5%;  right: auto; width: 100px; height: auto; }
-.ticket  { top: 25%;   left: 3%;  right: auto; width: 250px; height: auto; }
+.ticket  { top: 25%;   left: 1%;  right: auto; width: 180px; height: auto; }
 .walkman { bottom: 2%; left: 5%;  right: auto; width: 200px; height: auto; }
 .popcorn { top: 2%;    right: 5%; left: auto;  width: 180px; height: auto; }
-.tv      { top: 40%;   right: 1%; left: auto;  width: 110px; height: auto; }
-.vhs     { bottom: 5%; right: 5%; left: auto;  width: 150px; height: auto; }
+.tv      { top: 40%;   right: 1%; left: auto;  width: 180px; height: auto; }
+.vhs     { bottom: 5%; right: 5%; left: auto;  width: 200px; height: auto; }
 
 /* ── EN-TÊTE ────────────────────────────── */
 header {
@@ -258,30 +258,30 @@ main {
   font-family: 'Urbanist', sans-serif;
   font-weight: 400;
   border-radius: 0px;
-  background: linear-gradient(135deg, var(--mint), var(--green));
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
   color: var(--dark);
 }
 
 #zone-reponses button.correct {
-  background: linear-gradient(135deg, var(--green), var(--green));
+  background: linear-gradient(135deg, rgb(2, 206, 70), var(--mint));
   color: var(--dark);
   transform: translateY(-3px);
 }
 
 #zone-reponses button.correct:hover {
-  background: linear-gradient(135deg, var(--green), var(--green));
+  background: linear-gradient(135deg, rgb(2, 206, 70), var(--mint));
   color: var(--dark);
   transform: translateY(-3px);
 }
 
 #zone-reponses button.faux {
-  background: linear-gradient(135deg, red, red);
+  background: linear-gradient(135deg, rgb(236, 0, 75), rgb(255, 128, 17));
   color: var(--dark);
   transform: translateY(-3px);
 }
 
 #zone-reponses button.faux:hover {
-  background: linear-gradient(135deg, red, red);
+  background: linear-gradient(135deg, rgb(236, 0, 75), rgb(255, 128, 17));
   color: var(--dark);
   transform: translateY(-3px);
 }
@@ -296,7 +296,7 @@ main {
 
 progress {
   width: 100%;
-  margin-top: 30px;
+  margin-top: 60px;
   height: 20px;
   border-radius: 10px;
   overflow: hidden;
@@ -307,6 +307,12 @@ progress::-webkit-progress-bar   { background: #ddd;        border-radius: 10px;
 progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
 progress::-moz-progress-bar      { background: var(--green); border-radius: 10px; }
 
+#btn-suivant  {
+  font-family: 'Urbanist', sans-serif;
+  margin-top: 15px;
+  text-transform: uppercase;
+  ;
+}
 
 /* ═══════════════════════════════════════════
    ÉCRAN 3 — RÉSULTATS
@@ -384,7 +390,7 @@ progress::-moz-progress-bar      { background: var(--green); border-radius: 10px
 }
 
 /* ── TABLETTE ───────────────────────────── */
-@media (max-width: 992px) {
+@media (max-width: 800px) {
   #ecran-question {
     grid-template-columns: 1fr;
   }
@@ -394,7 +400,7 @@ progress::-moz-progress-bar      { background: var(--green); border-radius: 10px
 }
 
 /* ── MOBILE ─────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 700px) {
   header {
     justify-content: center;
     text-align: center;
