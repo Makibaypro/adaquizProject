@@ -36,7 +36,7 @@
   },
   {
     "id": 6,
-    "film": "Mama j'ai raté l'avion",
+    "film": "Maman j'ai raté l'avion",
     "question": "Où part la famille McCallister en vacances ?",
     "reponses": ["Paris", "Monterrey", "New York", "Rome"],
     "bonne_reponse": "Paris"

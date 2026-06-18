@@ -192,7 +192,13 @@ const afficherResultats = () => {
   afficher(ecranResultats);
 
   //--- On compare le score pour définir quelle conclusion on affichera.
-  if(score <= 4 ){
+    //--- Simple sécurité en cas de bug de score si il sort de la zone prévue.
+  if (score < 0 || score > questions.length) {
+    titreScoreResultat.textContent = "Ooops";
+    scoreResultat.textContent = score;
+    conclusion.textContent = "Des lutins malicieux ont joué avec ton score !";
+  }
+  else if (score <= 4 ){
     titreScoreResultat.textContent = "DÉFAITE";
     scoreResultat.textContent = score;
     conclusion.textContent = "Quelqu'un a besoin de revoir certains classiques…";
@@ -207,13 +213,6 @@ const afficherResultats = () => {
     scoreResultat.textContent = score;
     conclusion.textContent = "Bien joué ! Que veux-tu, on n'a pas tous ton temps !";
   } 
-
-  //--- Simple sécurité en cas de bug de score si il sort de la zone prévue.
-  else if (score < 0 || score > questions.length) {
-    titreScoreResultat.textContent = "Ooops";
-    scoreResultat.textContent = score;
-    conclusion.textContent = "Des lutins malicieux ont joué avec ton score !";
-  }
 }
 
 
