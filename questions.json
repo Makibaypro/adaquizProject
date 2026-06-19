@@ -1,44 +1,72 @@
 [
   {
     "id": 1,
-    "question": "Quel pays a une frontière avec lui-même ?",
-    "reponses": ["L'Afrique du Sud", "Le Vatican", "Le Lesotho", "Saint-Marin"],
-    "bonne_reponse": 2
+    "film": "Bad boys",
+    "question": "Comment s’appelle le duo de policiers des films Bad Boys ?",
+    "reponses": ["Mike et Marcus", "Will et Martin", "Bonny et Clyde", "Denzel et James"],
+    "bonne_reponse": "Mike et Marcus"
   },
   {
     "id": 2,
-    "question": "Combien de cœurs a une pieuvre ?",
-    "reponses": ["1", "2", "3", "5"],
-    "bonne_reponse": 2
+    "film": "Pulp Fiction",
+    "question": "Quel est le nom du restaurant dans lequel vont Mia et Vincent ?",
+    "reponses": ["Jack Rabbit's Smith", "Jack Rabbit Slim's", "Jack Lewitt's Smith", "Jack Lewitt Slim's"],
+    "bonne_reponse": "Jack Rabbit Slim's"
   },
   {
     "id": 3,
-    "question": "Quel est le seul mammifère qui ne peut pas sauter ?",
-    "reponses": ["Le rhinocéros", "L'hippopotame", "L'éléphant", "Le morse"],
-    "bonne_reponse": 2
+    "film": "Jumanji",
+    "question": "En quelle année Alan fait-il son retour dans notre monde ?",
+    "reponses": ["1989", "1991", "1993", "1995"],
+    "bonne_reponse": "1995"
   },
   {
     "id": 4,
-    "question": "À quelle vitesse pousse un ongle en moyenne ?",
-    "reponses": ["0,1 mm par jour", "0,3 mm par semaine", "3 mm par mois", "1 cm par mois"],
-    "bonne_reponse": 2
+    "film": "Leon",
+    "question": "Que boit Léon tous le jours ?",
+    "reponses": ["du Whisky", "du Lait", "du Café", "du Cognac"],
+    "bonne_reponse": "du Lait"
   },
   {
     "id": 5,
-    "question": "Quelle est la durée de vie d'un globule rouge ?",
-    "reponses": ["7 jours", "30 jours", "120 jours", "1 an"],
-    "bonne_reponse": 2
+    "film": "The Fifth Element",
+    "question": "A la fin du film, quelle est la première pierre que le groupe réussit à activer ?",
+    "reponses": ["le feu", "l'air", "l'eau", "la terre"],
+    "bonne_reponse": "l'air"
   },
   {
     "id": 6,
-    "question": "Quel animal dort debout et rêve en courant ?",
-    "reponses": ["Le cheval", "La girafe", "Le cheval de mer", "Le lapin"],
-    "bonne_reponse": 0
+    "film": "Maman j'ai raté l'avion",
+    "question": "Où part la famille McCallister en vacances ?",
+    "reponses": ["Paris", "Monterrey", "New York", "Rome"],
+    "bonne_reponse": "Paris"
   },
   {
     "id": 7,
-    "question": "Combien de fois par jour bat un cœur humain en moyenne ?",
-    "reponses": ["50 000", "100 000", "200 000", "500 000"],
-    "bonne_reponse": 1
+    "film": "Terminator 2",
+    "question": "Quel est le nom du jeune garçon protégé par le T-800 ?",
+    "reponses": ["John Connor", "Kyle Reese", "Chito Cano", "Miles Dyson"],
+    "bonne_reponse": "John Connor"
+  },
+  {
+    "id": 8,
+    "film": "Lion King",
+    "question": "Quel animal est Timon ?",
+    "reponses": ["Un singe","Un suricate","Un lion","Un zèbre"],
+    "bonne_reponse": "Un suricate"
+  },
+  {
+    "id": 9,
+    "film": "Forrest Gump",
+    "question": "Quelle entreprise Forrest Gump lance-t-il après son service dans l'armée ?",
+    "reponses": ["Papeleria El Guerrero", "Alabama Running Shoes", "Bubba Gump Shrimp Company", "Jenny's Bookstore"],
+    "bonne_reponse": "Bubba Gump Shrimp Company"
+  },
+  {
+    "id": 10,
+    "film": "Les Goonies",
+    "question": "Quel membre des Goonies est connu pour ses inventions farfelues ?",
+    "reponses": ["Mouth", "Data", "Chunk", "Sloth"],
+    "bonne_reponse": "Data"
   }
 ]

@@ -2,7 +2,430 @@
    ADAQUIZ — style.css
 ════════════════════════════════════════════ */
 
-/* La classe .cache masque un écran */
 .cache {
   display: none;
+}
+
+/* ── VARIABLES ──────────────────────────── */
+:root {
+  --mint:   #B1E4E3;
+  --green:  #48D597;
+  --pink:   #EF95CF;
+  --blue:   #007CB7;
+  --yellow: #FBDB65;
+  --white:  #ffffff;
+  --dark:   #23404d;
+  --shadow: 0 15px 40px rgba(0, 0, 0, .12);
+  --radius: 25px;
+}
+
+/* ── RÉINITIALISATION ───────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── CORPS ──────────────────────────────── */
+body {
+  font-family: 'Prompt', sans-serif;
+  background: linear-gradient(rgba(4,32,58,0.3), rgba(4, 32, 58, 0.6)), url('images/background-room.png') center / cover no-repeat fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--dark);
+}
+
+/* ── ICÔNES DÉCORATIVES ─────────────────── */
+.images {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* .images::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(4,32,58,0.1), rgba(4, 32, 58, 0.3));
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  z-index: 10;
+} */
+
+.decor {
+  position: absolute;
+  opacity: .9;
+  animation: float 5s ease-in-out infinite;
+}
+
+.block   { top: 10%;    left: 5%;  right: auto; width: 100px; height: auto; filter: blur(1px); }
+.ticket  { top: 25%;   left: 1%;  right: auto; width: 180px; height: auto; filter: blur(0px); }
+.walkman { bottom: 2%; left: 5%;  right: auto; width: 200px; height: auto; filter: blur(1px);}
+.popcorn { top: 2%;    right: 5%; left: auto;  width: 180px; height: auto; filter: blur(2px);}
+.tv      { top: 40%;   right: 1%; left: auto;  width: 180px; height: auto; filter: blur(2px);}
+.vhs     { bottom: 1%; right: 5%; left: auto;  width: 200px; height: auto; filter: blur(0px); opacity:0.7;}
+
+/* ── EN-TÊTE ────────────────────────────── */
+header {
+  width: 90%;
+  margin: auto;
+  padding: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+header span {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--white);
+}
+
+header h1 {
+  color: var(--white);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+}
+
+#btn-accueil {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .3s;
+}
+
+#btn-accueil:hover {
+  transform: translateY(-3px);
+}
+
+/* ── CONTENU PRINCIPAL ──────────────────── */
+main {
+  width: 90%;
+  margin: 0 auto 40px;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* ── CARTE DE BASE (tous les écrans) ────── */
+.ecran {
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(255, 250, 253, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow);
+  padding: 50px;
+  position: relative;
+  /* clip-path: polygon(43% 13%, 100% 0, 100% 50%, 100% 100%, 0 100%, 0% 50%);
+  overflow: visible; */
+}
+
+.ecran h2 {
+  color: var(--dark);
+  margin-bottom: 20px;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.ecran h3 {
+  margin-bottom: 25px;
+  line-height: 1.4;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+.ecran button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 18px;
+  border: none;
+  border-radius: 18px;
+  background: white;
+  color: var(--dark);
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background .3s, color .3s, transform .3s;
+}
+
+.ecran button:hover {
+  background: var(--green);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════════
+   ÉCRAN 1 — ACCUEIL
+═══════════════════════════════════════════ */
+
+#ecran-accueil {
+  max-width: 600px;
+  padding: 5px 30px 10px 30px;
+}
+
+#ecran-accueil h2 {
+  margin-bottom: 0;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--dark), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#ecran-accueil p {
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+#btn-commencer {
+  background: linear-gradient(135deg, var(--mint), var(--green));
+  color: var(--dark);
+  border-radius: 8px;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: auto;
+  padding: 15px 45px;
+  margin: 30px auto 0;
+  display: block;
+}
+
+#btn-commencer:hover {
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════════
+   ÉCRAN 2 — QUESTION
+═══════════════════════════════════════════ */
+
+#ecran-question {
+  position: relative;
+  padding: 25px;
+  max-width: 800px;
+  height: 700px;
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+  height: 100%;
+}
+
+.questions h3{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 20px;
+  height: 75px
+}
+
+/* ── Caméra décorative ──────────────────── */
+#containerCamera {
+  position: absolute;
+  right: -50%;
+  top: 35%;
+  width: 50%;
+  height: 50%;
+}
+
+#imagen-camera img{
+  position: absolute;
+  width: 82%;
+  top: -12.5%;
+  left: -17.5%;
+  filter: drop-shadow(0 15px 30px rgba(0,0,0,.15));
+  z-index: 100;
+  /* animation: float 5s ease-in-out infinite; */
+}
+
+/* ── Boutons de réponse ─────────────────── */
+#zone-reponses button {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 400;
+  border-radius: 0px;
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  color: var(--dark);
+}
+
+#zone-reponses button.correct {
+  background: linear-gradient(135deg, rgb(2, 206, 70), var(--mint));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.correct:hover {
+  background: linear-gradient(135deg, rgb(2, 206, 70), var(--mint));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.faux {
+  background: linear-gradient(135deg, rgb(236, 0, 75), rgb(255, 128, 17));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button.faux:hover {
+  background: linear-gradient(135deg, rgb(236, 0, 75), rgb(255, 128, 17));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+#zone-reponses button:hover {
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* ── Barre de progression ───────────────── */
+
+progress {
+  width: 100%;
+  margin-top: 40px;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+}
+
+progress::-webkit-progress-bar   { background: #ddd;        border-radius: 10px; }
+progress::-webkit-progress-value { background: var(--green); border-radius: 10px; }
+progress::-moz-progress-bar      { background: var(--green); border-radius: 10px; }
+
+#btn-suivant  {
+  font-family: 'Urbanist', sans-serif;
+  margin-top: 15px;
+  text-transform: uppercase;
+  ;
+}
+
+/* ═══════════════════════════════════════════
+   ÉCRAN 3 — RÉSULTATS
+═══════════════════════════════════════════ */
+
+#ecran-resultats {
+  max-width: 600px;
+  padding: 5px 30px 10px 30px;
+  text-align: center;
+}
+
+#ecran-resultats h2 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--dark), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 5px;
+}
+
+#ecran-resultats h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+#ecran-resultats p {
+  font-size: 1.1rem;
+  color: var(--dark);
+  margin-bottom: 5px;
+}
+
+#ecran-resultats strong {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--green);
+  display: block;
+  margin-bottom: 10px;
+}
+
+#ecran-resultats div p {
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+#btn-rejouer {
+  background: linear-gradient(135deg, var(--mint), var(--green));
+  color: var(--dark);
+  border-radius: 8px;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  width: auto;
+  padding: 10px 30px 12px 30px;
+  margin: 30px auto 20px;
+  display: block;
+}
+
+#btn-rejouer:hover {
+  background: linear-gradient(135deg, var(--pink), var(--yellow));
+  color: var(--dark);
+  transform: translateY(-3px);
+}
+
+
+/* ── ANIMATION FLOTTANTE ────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0);     }
+  50%       { transform: translateY(-15px); }
+}
+
+/* ── TABLETTE ───────────────────────────── */
+@media (max-width: 800px) {
+  #ecran-question {
+    grid-template-columns: 1fr;
+  }
+  .imagen-camera {
+    display: none;
+  }
+}
+
+/* ── MOBILE ─────────────────────────────── */
+@media (max-width: 700px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+  header h1 {
+    width: 100%;
+  }
+  .ecran {
+    padding: 25px;
+  }
+  .decor {
+    width:  50px;
+    height: 50px;
+    opacity: .6;
+  }
 }
